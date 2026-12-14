@@ -114,8 +114,8 @@ $FSI.FileSystemsToCreate = 4
 # ISO volume label
 $FSI.VolumeName = $VolumeName
 
-# Allow large image creatino
-$FSI.FreeMediaBlocks = -1
+# Allow large image creation
+$FSI.FreeMediaBlocks = 0
 
 # Add directory contents
 $FSI.Root.AddTree($SourcePath, $false)
