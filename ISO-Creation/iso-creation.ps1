@@ -65,7 +65,9 @@ using System.Runtime.InteropServices.ComTypes;
 
 public static class ISOStreamWriter {
     public static void Write(object comStream, string path) {
-        IStream input = (IStream)comStream;
+       System.Runtime.InteropServices.ComTypes.IStream input =
+            (System.Runtime.InteropServices.ComTypes.IStream)comStream;
+
 
         byte[] buffer = new byte[1024 * 1024];
         IntPtr bytesReadPtr = Marshal.AllocHGlobal(4);
@@ -122,7 +124,7 @@ $FSI.Root.AddTree($SourcePath, $false)
 $ResultImage = $FSI.CreateResultImage()
 
 # Write image stream to ISO file
-[ISOStreamWrite]::Write(
+[ISOStreamWriter]::Write(
     $ResultImage.ImageStream,
     $ISOPath
 )
