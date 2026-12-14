@@ -64,7 +64,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.ComTypes;
 
 public static class ISOStreamWriter {
-    public static void Write(object comStream, string) {
+    public static void Write(object comStream, string path) {
         IStream input = (IStream)comStream;
 
         byte[] buffer = new byte[1024 * 1024];
