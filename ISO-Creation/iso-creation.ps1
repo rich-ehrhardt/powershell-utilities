@@ -58,6 +58,11 @@ Write-Host "Output: $ISOPath"
 
 # C# Helper for writing the IMAPI2 COM stream
 $Code = @'
+using System;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+
 public static class ISOStreamWriter {
     public static void Write(object comStream, string path) {
         IStream input = (IStream)comStream;
