@@ -58,11 +58,6 @@ Write-Host "Output: $ISOPath"
 
 # C# Helper for writing the IMAPI2 COM stream
 $Code = @'
-using System;
-using System.IO;
-using System.Runtime.InteropServices;
-using System.Runtime.InteropServices.ComTypes;
-
 public static class ISOStreamWriter {
     public static void Write(object comStream, string path) {
         IStream input = (IStream)comStream;
@@ -71,24 +66,25 @@ public static class ISOStreamWriter {
         IntPtr bytesReadPtr = Marshal.AllocHGlobal(4);
 
         try {
-            using (Filestream output = new Filestream(
+            using (FileStream output = new FileStream(
                 path,
                 FileMode.CreateNew,
-                FileAccess.Write)) {
-                    white(true) {
-                        Marshal.WriteInt32(bytesReadPtr,0);
-                        input.Read(
-                            buffer,
-                            buffer.length,
-                            bytesReadPtr
-                        );
+                FileAccess.Write)) 
+            {
+                while(true) {
+                    Marshal.WriteInt32(bytesReadPtr, 0);
+                    input.Read(
+                        buffer,
+                        buffer.Length,
+                        bytesReadPtr
+                    );
 
-                        int bytesRead = Marshal.ReadInt32(bytesReadPtr);
-                        if (bytesRead <= 0) {
-                            break;
-                        }
-                        output.Writer(buffer, 0, bytesRead);
+                    int bytesRead = Marshal.ReadInt32(bytesReadPtr);
+                    if (bytesRead <= 0) {
+                        break;
                     }
+                    output.Write(buffer, 0, bytesRead);
+                }
             }
         } finally {
             Marshal.FreeHGlobal(bytesReadPtr);
